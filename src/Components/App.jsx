@@ -1,7 +1,11 @@
-import { useState } from 'react'
+import { useState , useEffect } from 'react'
 import '../CSS/App.css'
+import Todos from './Todos'
 
 function App() {
+
+  const [Test , setDeneme] = useState("Test")
+
   return (
     <div className='w-full flex flex-col items-center justify-center gap-5'>
       <h1 className='
@@ -18,6 +22,9 @@ function App() {
         <button className='w-5/12 bg-sky-400 rounded-xl border-solid border-sky-900 border-4' id='TodoAddBTN'>Add Todo</button>
       </div>
       <hr />
+      <div>
+        <Todos ID={10} TODO={Test} />
+      </div>
     </div>
   )
 }
