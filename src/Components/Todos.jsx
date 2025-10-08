@@ -1,13 +1,11 @@
 import React from 'react'
 import '../CSS/Todos.css'
 
-export default function Todos({ID,TODO}) {
+export default function Todos() {
     
   return (
     <div className='TodoList'>
-        <div key={ID}>
-            {TODO}
-        </div>
+      HI
     </div>
   )
 }

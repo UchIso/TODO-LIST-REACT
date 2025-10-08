@@ -4,5 +4,7 @@ import '../CSS/index.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('Main')).render(
-    <App />
+    <div>
+        <App />
+    </div>
 )
