@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react'
 import Todo from './Todo'
 import '../CSS/Todos.css'
 
-export default function Todos({Todos}) {
-  
+export default function Todos({Todos , OnRemoveTodo}) {
+
   return (
     <div id='TodoList' className='
     w-full h-auto flex flex-col gap-5 items-center justify-center
@@ -12,7 +12,7 @@ export default function Todos({Todos}) {
       {
        Todos.length > 0? Todos && Todos.map((todo) => (
 
-         <Todo key={todo.Id} Todo={todo} />
+         <Todo key={todo.Id} Todo={todo} OnRemoveTodo={OnRemoveTodo}/>
 
         )) : <p className='text-[#f1f1f1] text-3xl'>Not Have Todos</p>
       }
