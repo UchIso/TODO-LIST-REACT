@@ -6,9 +6,8 @@ export default function Todo({Todo , OnRemoveTodo}) {
   
   const {Id , Content} = Todo
 
-  const RemoveTodo = ()=> { OnRemoveTodo(Id)}
+  const RemoveTodo = ()=> {OnRemoveTodo(Id)}
   
-
   return (
     <div className='Todo' key={Id}>
       <div id='TodoText'>{Content}</div>

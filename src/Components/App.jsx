@@ -11,17 +11,8 @@ function App() {
     setTodos([...Todos , newTodo])
   }
 
-  Todos.some(Todo => {
-    console.log(Todo);
-  })
-
   const RemoveTodo = TodoId => {
-    setTodos([Todos.some((Todo) => {
-      console.log(Todo.id);
-      console.log(TodoId);
-      console.log(Todo.id != TodoId)
-
-    })])
+    setTodos([...Todos.filter((Todo) => Todo.Id != TodoId )])
   }
 
   return (
