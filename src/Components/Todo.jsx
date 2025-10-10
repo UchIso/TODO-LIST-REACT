@@ -1,20 +1,64 @@
 import React from 'react'
+import { useState } from 'react'
 import "../CSS/Todos.css"
-import { FaCheck , FaRegEdit } from 'react-icons/fa';
+import { CiSquareRemove , CiSquareCheck , CiEdit , CiSaveDown2 } from "react-icons/ci";
 
-export default function Todo({Todo , OnRemoveTodo}) {
+export default function Todo({Todo , OnRemoveTodo , OnEditTodo}) {
   
   const {Id , Content} = Todo
 
+  const [Editable, setEditable] = useState(false)
+  const [EditInput, setEditInput] = useState(Content)
+
   const RemoveTodo = ()=> {OnRemoveTodo(Id)}
   
+  const EditTodo = ()=>{
+    
+    const NewTodoContent = {
+      Id: Id,
+      Content:EditInput
+    }
+    OnEditTodo(NewTodoContent)
+    setEditable(false)
+  }
+
   return (
     <div className='Todo' key={Id}>
-      <div id='TodoText'>{Content}</div>
-      <div id='TodoIcons' className='flex items-center justify-center gap-6'>
-        <FaCheck className='hover:bg-sky-500' onClick={RemoveTodo}/>
-        <FaRegEdit className='hover:bg-sky-500'/>
-      </div>
+      <div id='TodoText'>{ 
+
+          Editable? 
+
+          
+          <input type="text" value={EditInput} onChange={(e) => setEditInput(e.target.value)} />
+          
+          : 
+          
+          Content 
+          
+          }</div>
+
+          {
+          
+          Editable ? 
+          
+          <div className='flex gap-2 items-center justify-center'>
+          
+             <CiSaveDown2 className='hover:bg-sky-500 rounded-md' onClick={EditTodo}/> 
+             <CiSquareRemove className='hover:bg-red-500 rounded-md' onClick={()=>{setEditable(false)}}/> 
+          
+          </div> 
+          
+          : 
+
+          <div id='TodoIcons' className='flex items-center justify-center gap-2'>
+          
+            <CiSquareRemove className='hover:bg-red-500 rounded-md' onClick={RemoveTodo}/>
+            <CiSquareCheck className='hover:bg-sky-500 rounded-md'/>
+            <CiEdit className='hover:bg-sky-500 rounded-md ' onClick={() => {setEditable(true)}}/>
+          
+          </div>
+
+         }
     </div>
   )
 }
